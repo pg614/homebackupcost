@@ -25,9 +25,9 @@
   "capacity_kwh": 3.84,
   "output_w": 6000,
   "surge_w": 9000,
-  "price": "$2,399.99 with code WSTD26BFC6 ($600 off; JSON-LD price, code listed through 2026-11-19) / $2,999.99 before code (ankersolix.com; sold out 11/16). Page data also still lists the older $400 code WSTDQ4ZA26, which would price this unit at $2,599.99",
+  "price": "$2,999.99 (ankersolix.com; sold out 11/30; no promo code applies to the standalone unit)",
   "source_url": "https://www.ankersolix.com/products/f3800-plus",
-  "as_of": "2026-11-16"
+  "as_of": "2026-11-30"
  },
  {
   "product": "Jackery Explorer 5000 Plus",
@@ -56,9 +56,9 @@
   "capacity_kwh": 2.042,
   "output_w": 2200,
   "surge_w": 4400,
-  "price": "$999 (jackery.com; the $999 options are the 5m extension-cable and 12V car-charging-cable bundles, both marked available 11/16; the page description also says the product shown is not available for purchase)",
+  "price": "$1,049 (jackery.com; lowest option is the Explorer 2000 v2 + DC Extension Cable bundle; the 5m extension-cable and 12V car-cable bundles that were $999 are now $1,199; no standalone unit is offered and the page says the product shown is not available for purchase)",
   "source_url": "https://www.jackery.com/products/explorer-2000-v2-series",
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "spec_note": "2,042 Wh and 2,200 W output are on the series page. A 4,400 W surge was not on that page on 2026-11-14; the earlier surge value is unchanged."
  },
  {
@@ -78,9 +78,9 @@
   "capacity_kwh": 1.056,
   "output_w": 1800,
   "surge_w": 2400,
-  "price": "$479.99 with code WSTD26BFH4 ($120 off) / $599.99 before code (ankersolix.com; in stock 11/16; anker.com/products/a1761 redirects to the C1000X page)",
-  "source_url": "https://www.ankersolix.com/products/a1761111",
-  "as_of": "2026-11-16"
+  "price": "Not sold new on ankersolix.com as of 11/30 (the a1761111 product page returns 404). Last brand price $599.99 ($479.99 with a code that has ended), 11/16. Refurbished C1000X listed at $349.99, sold out",
+  "source_url": "https://www.ankersolix.com/products/c1000x-refurbished",
+  "as_of": "2026-11-30"
  },
  {
   "product": "Jackery Explorer 1000 v2",
