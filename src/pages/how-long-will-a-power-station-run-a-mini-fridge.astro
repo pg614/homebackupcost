@@ -1,0 +1,59 @@
+---
+import AffLink from '../components/AffLink.astro';
+import ProductLink from '../components/ProductLink.astro';
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { batteries } from '../data/site.js';
+const pick = ['EcoFlow RIVER 2 Pro','Jackery Explorer 1000 v2','Bluetti Elite 200 v2','Jackery Explorer 2000 v2'];
+const st = pick.map(n => batteries.find(b => b.product === n)).filter(Boolean);
+// Median annual kWh of ENERGY STAR certified compact refrigerators (type "Compact Refrigerator") by total volume
+// (data.energystar.gov dataset p5st-her9, compact = Yes, pulled 2026-11-30; 1,778 models, 1.0–8.3 cu ft)
+const mf = [['Cube (under 2.5 cu ft)',208,300],['Mini / dorm (2.5–3.9 cu ft)',220,717],['Compact (4 cu ft and up)',274,761]].map(([k,y,n]) => ({ k, y, n, w: y*1000/8760 }));
+const hrs = (b,w) => b.capacity_kwh*1000*0.85/w;
+const fmt = h => h >= 48 ? `≈ ${(h/24).toFixed(1)} days` : `≈ ${Math.round(h)} h`;
+const j1 = st.find(b => b.product==='Jackery Explorer 1000 v2');
+const r2 = st.find(b => b.product==='EcoFlow RIVER 2 Pro');
+const med = mf[1];
+const faq = [
+["How long will a 1,000 Wh power station run a mini fridge?", `About ${Math.round(hrs(j1,med.w))} hours (roughly ${(hrs(j1,med.w)/24).toFixed(1)} days) for a typical ENERGY STAR mini fridge in the 2.5–3.9 cu ft size, rated 220 kWh/year, which averages about ${med.w.toFixed(0)} W. That assumes 85% of the rated capacity is usable and nothing else is plugged in. A warm room, door openings, or an older fridge shorten it.`],
+["How many watts does a mini fridge use?", "The Champion wattage chart lists a mini fridge or cooler at 50–100 W while the compressor runs and 400–600 W to start. Because the compressor cycles, the average is lower: the median ENERGY STAR compact refrigerator in the 2.5–3.9 cu ft size is rated 220 kWh/year, about 25 W on average."],
+["Will a small 768 Wh power station run a mini fridge overnight?", `Yes. A 768 Wh station runs a typical ENERGY STAR mini fridge for about ${Math.round(hrs(r2,med.w))} hours on the math above, and its 1,600 W surge rating covers the 400–600 W start on the Champion chart.`],
+["Can a mini fridge replace my full-size fridge in an outage?", "It can hold the essentials, like medicine, milk, and a day of food, on far less battery. The median compact model uses 220–274 kWh/year versus 362 kWh/year for a typical ENERGY STAR top-freezer fridge (see our refrigerator page). Ready.gov says a closed full-size fridge keeps food cold for about four hours with no power."]
+];
+---
+<Base updated="2026-11-30" title="How Long Will a Power Station Run a Mini Fridge? | HomeBackupCost" description="A 1,000 Wh power station runs a typical ENERGY STAR mini fridge about 35 hours. Runtime by fridge size and station, with sourced kWh and surge watts." schema={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]}>
+<h1>How long will a power station run a mini fridge?</h1>
+<p class="lede"><strong>Short answer:</strong> a 1,000 Wh station runs a typical efficient mini fridge for about {Math.round(hrs(j1,med.w))} hours, about a day and a half, and a 2,000 Wh station roughly doubles that. Mini fridges average only about 24–31 W because the compressor cycles, so they're one of the easiest cold-storage loads to keep running. Figures as of 2026-11-30.</p>
+<p class="note">Your fridge's yellow EnergyGuide label (kWh per year) beats any number below.</p>
+
+<h2>Step 1: Find your mini fridge's average watts</h2>
+<p>The yellow EnergyGuide label lists yearly kWh. <strong>Average watts = kWh per year × 1,000 ÷ 8,760 hours.</strong> Median values for ENERGY STAR certified compact refrigerators:</p>
+<div class="tbl"><table><thead><tr><th>Size</th><th>Models</th><th>Median kWh/year</th><th>kWh/day</th><th>Average watts</th></tr></thead><tbody>
+{mf.map(f => <tr><td>{f.k}</td><td>{f.n}</td><td>{f.y}</td><td>{(f.y/365).toFixed(2)}</td><td>≈ {f.w.toFixed(0)} W</td></tr>)}
+</tbody></table></div>
+<p class="src">Source: U.S. EPA <a href="https://data.energystar.gov/resource/p5st-her9.json">ENERGY STAR Certified Residential Refrigerators</a> list, compact refrigerators only (1,778 models, 1.0–8.3 cu ft total volume), pulled 2026-11-30. These are certified test values, not metered household use. Older or non-certified mini fridges, and thermoelectric coolers, can use more. Example: 220 kWh × 1,000 ÷ 8,760 = {med.w.toFixed(1)} W.</p>
+
+<h2>Step 2: Runtime by station</h2>
+<p><strong>Hours = battery Wh × 0.85 ÷ average watts</strong> <span class="badge est">Assumption: 85% usable</span></p>
+<div class="tbl"><table><thead><tr><th>Station (capacity, surge)</th>{mf.map(f => <th>{f.k} (≈{f.w.toFixed(0)} W)</th>)}</tr></thead><tbody>
+{st.map(b => <tr><td><ProductLink product={b.product} button={false} /> ({Math.round(b.capacity_kwh*1000).toLocaleString()} Wh, {b.surge_w.toLocaleString()} W surge)<br/><AffLink product={b.product} /></td>{mf.map(f => <td>{fmt(hrs(b,f.w))}</td>)}</tr>)}
+</tbody></table></div>
+<p class="src">Capacities and surge ratings from our <a href="/portable-power-stations/">power station table</a> (specs as of {j1.as_of}). Example: {Math.round(j1.capacity_kwh*1000).toLocaleString()} Wh × 0.85 ÷ {med.w.toFixed(1)} W = {hrs(j1,med.w).toFixed(1)} hours.</p>
+<p class="note">A small load like this is where the 85% figure is least certain: a station's inverter and screen draw some power whenever the AC outlets are on. Makers don't publish that idle draw consistently, so we don't adjust for it. If your station has a 12 V outlet and your fridge can run on 12 V, that skips the inverter.</p>
+
+<h2>Step 3: Check the starting surge</h2>
+<p>A mini fridge runs at 50–100 W and needs 400–600 W for a moment to start the compressor (<a href="https://www.championpowerequipment.com/generator-wattage-chart/">Champion chart</a>, checked 2026-11-30). All four stations above list surge ratings of 1,600 W or more.</p>
+
+<h2>Ways to stretch it</h2>
+<ul>
+<li>Keep the door shut and the fridge full; open it as little as you can.</li>
+<li>Keep it out of a hot garage or sunny room. Warm rooms make the compressor run longer.</li>
+<li>Move only the essentials (medicine, milk, leftovers) from the big fridge into the mini fridge, and keep the big one closed. Ready.gov says a closed fridge keeps food cold for about four hours and a full freezer about 48 hours with no power (<a href="https://www.ready.gov/power-outages">Ready.gov</a>, checked 2026-11-30).</li>
+<li>Recharge with solar during the day. See <a href="/solar-backup/">solar backup</a> and <a href="/how-many-solar-panels-to-recharge-a-2-kwh-power-station/">how many panels to recharge a 2 kWh station</a>.</li>
+</ul>
+<p>Running a full-size fridge instead? See <a href="/how-long-will-a-power-station-run-a-refrigerator/">how long a power station runs a refrigerator</a> and <a href="/how-long-will-a-power-station-run-a-chest-freezer/">a chest freezer</a>.</p>
+<p><a href="/calculator/?preset=essentials">Add your fridge and other essentials in the calculator →</a> · <a href="/what-size-battery-generator/">Sizing guide</a> · <a href="/72-hour-power-outage-plan/">72-hour plan</a></p>
+<h2>FAQ</h2>
+{faq.map(([q,a]) => <details class="card" style="margin-bottom:10px"><summary>{q}</summary><p>{a}</p></details>)}
+<Newsletter />
+</Base>

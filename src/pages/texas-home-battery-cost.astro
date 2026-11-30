@@ -1,0 +1,64 @@
+---
+import ProductLink from '../components/ProductLink.astro';
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+const faq = [
+["How much does a home battery cost in Texas?", "EnergySage reports an average of $13,000 for a 13 kWh battery installed in Texas before incentives, or about $1,000 per kWh, with a typical range of $11,050 to $14,950 (page updated November 22, 2026)."],
+["Are there battery rebates in Texas?", "Not statewide as of November 30, 2026. Some city-owned utilities pay battery owners: Austin Energy's Power Partner Battery pilot offers a $500 rebate per battery system (permission to operate on or after 2/18/25) plus $75 per kW each year for grid events, and CPS Energy in San Antonio pays a $10 bill credit per battery event. Texas's federally funded HOMES and HEAR rebates are not available yet, and they cover efficiency and electric appliances, not batteries. The federal 25D battery tax credit ended for installs completed after 12/31/2025."],
+["How often does the power go out in Texas?", "EIA reports the average Texas customer was without power for 223.5 minutes (about 3.7 hours) in 2025 including major events, and 1,270.6 minutes (about 21.2 hours) in 2024, the year of Hurricane Beryl. The U.S. figures were 262.6 and 611.3 minutes."],
+["Is a home battery cheaper in Houston or Dallas?", "Slightly. EnergySage shows $993 per kWh in Harris County ($12,904 for 13 kWh) and $974 per kWh in Dallas ($12,662 for 13 kWh), both updated November 22, 2026, versus $1,000 per kWh for Texas as a whole."],
+["What does it cost to recharge a home battery in Texas?", "About $2.07 to refill 13 kWh from the grid at Texas's September 2026 average residential price of 15.91 cents per kWh (EIA). 13 × $0.1591 = $2.07, before charging losses."]
+];
+---
+<Base updated="2026-11-30" title="Home Battery Cost in Texas (2026): $13,000 Average | HomeBackupCost" description="A 13 kWh home battery averages $13,000 installed in Texas ($1,000/kWh, EnergySage, Nov 2026). Costs by size, Austin Energy and CPS Energy incentives, and EIA outage data." schema={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]}>
+<h1>How much does a home battery cost in Texas?</h1>
+<p class="lede"><strong>Short answer:</strong> about <strong>$13,000</strong> for a 13 kWh battery installed, before incentives, according to EnergySage marketplace data for Texas. That's about $1,000 per kWh, below the $1,159/kWh national average. There's no statewide battery rebate, but Austin Energy and CPS Energy customers can earn utility payments. As of 2026-11-30.</p>
+<div class="grid">
+<div class="card"><div class="mute">Texas average (13 kWh)</div><div style="font-size:2.2rem;font-weight:800;color:var(--volt)">$13,000</div><div class="src"><a href="https://www.energysage.com/local-data/energy-storage-cost/tx/">EnergySage</a> · updated 2026-11-22</div></div>
+<div class="card"><div class="mute">Texas per kWh</div><div style="font-size:2.2rem;font-weight:800;color:var(--volt)">$1,000</div><div class="src">National: $1,159/kWh (<a href="https://www.energysage.com/energy-storage/">EnergySage</a> · updated 2026-08-26)</div></div>
+<div class="card"><div class="mute">Statewide battery rebate</div><div style="font-size:2.2rem;font-weight:800;color:var(--bad)">None found</div><div class="src">Utility programs in Austin and San Antonio only (checked 2026-11-30)</div></div>
+</div>
+
+<h2>Texas cost by battery size</h2>
+<div class="tbl"><table><thead><tr><th>System size</th><th>Average installed cost</th></tr></thead><tbody>
+<tr><td>10 kWh</td><td>$10,000</td></tr><tr><td>13 kWh</td><td>$13,000</td></tr><tr><td>20 kWh</td><td>$20,000</td></tr><tr><td>26 kWh</td><td>$26,000</td></tr>
+</tbody></table></div>
+<p class="src">Source: <a href="https://www.energysage.com/local-data/energy-storage-cost/tx/">EnergySage, Storage cost in Texas</a>, updated 2026-11-22, checked 2026-11-30. These are quotes on the EnergySage marketplace, before incentives. The math is size × $1,000/kWh: 13 × $1,000 = $13,000. EnergySage gives a 13 kWh range of $11,050–$14,950, and $16,210–$46,700 for solar plus storage. Top quoted models there: Tesla Powerwall 3, Enphase IQ Battery 10C and 5P, FranklinWH aPower2, and PointGuard Energy BatteryPack-16.0. EnergySage's separate <a href="https://www.energysage.com/energy-storage/how-much-do-batteries-cost/">cost guide</a> (updated 2026-07-13) lists Texas at $1,059/kWh for a typical 13.5 kWh system ($14,297) from first-half-2026 quotes; the local page above is the newer figure.</p>
+
+<h2>Houston and Dallas</h2>
+<div class="tbl"><table><thead><tr><th>Area</th><th>Per kWh</th><th>13 kWh average</th><th>13 kWh range</th></tr></thead><tbody>
+<tr><td><a href="https://www.energysage.com/local-data/energy-storage-cost/tx/harris-county/">Harris County (Houston)</a></td><td>$993</td><td>$12,904</td><td>$10,968–$14,840</td></tr>
+<tr><td><a href="https://www.energysage.com/local-data/energy-storage-cost/tx/dallas-county/dallas/">Dallas</a></td><td>$974</td><td>$12,662</td><td>$10,763–$14,561</td></tr>
+<tr><td>Texas statewide</td><td>$1,000</td><td>$13,000</td><td>$11,050–$14,950</td></tr>
+</tbody></table></div>
+<p class="src">Source: EnergySage local pages, each updated 2026-11-22, checked 2026-11-30. Before incentives.</p>
+
+<h2>Incentives in Texas</h2>
+<ul>
+<li><strong>Federal tax credit:</strong> ended for installs completed after 12/31/2025 (<a href="/federal-tax-credits-ended/">details</a>).</li>
+<li><strong>Austin Energy Power Partner Battery:</strong> a $500 rebate for each battery system that gets permission to operate after Austin Energy's final inspection on or after 2/18/25, plus a yearly performance payment of $75 per kW based on battery size, backup reserve, and average event hours. Austin Energy's own example: a 13.5 kWh Powerwall with a 20% reserve works out to about $324 a year. Solar isn't required; third-party-owned batteries don't qualify. Events are capped at 40 a year outside grid emergencies (<a href="https://austinenergy.com/energy-efficiency/rebates-incentives/residential/appliances-equipment/pp-battery">Austin Energy</a>, checked 2026-11-30).</li>
+<li><strong>CPS Energy My Battery Rewards (San Antonio):</strong> no upfront rebate; residential customers who own their battery earn a $10 bill credit per event they take part in (<a href="https://www.cpsenergy.com/en/about-us/programs-services/battery-storage-program.html">CPS Energy</a>, checked 2026-11-30).</li>
+<li><strong>Texas HOMES and HEAR:</strong> not available. The State Energy Conservation Office says the programs are in planning and design, with a launch date to be set after DOE approval (status updated 2026-08-21), and they cover efficiency upgrades and electric appliances, not batteries (<a href="https://comptroller.texas.gov/programs/seco/funding/ira/">Texas SECO</a>, checked 2026-11-30). NASEO's tracker doesn't list Texas as launched (<a href="https://www.naseo.org/topics/home-energy-rebates">NASEO</a>, table updated 2026-09-30).</li>
+</ul>
+<p class="note">Payments from Austin Energy and CPS Energy are for letting the utility use your battery during peak demand. They don't lower the installed price on the quote. Check your own utility before you buy.</p>
+
+<h2>How often Texas loses power</h2>
+<div class="tbl"><table><thead><tr><th>Texas, average customer</th><th>2025</th><th>2024</th></tr></thead><tbody>
+<tr><td>Minutes without power, all events</td><td>223.5</td><td>1,270.6</td></tr>
+<tr><td>Minutes without power, excluding major events</td><td>128.7</td><td>129.4</td></tr>
+<tr><td>Interruptions per year, all events</td><td>1.704</td><td>2.114</td></tr>
+<tr><td>U.S. total, minutes without power, all events</td><td>262.6</td><td>611.3</td></tr>
+</tbody></table></div>
+<p class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_11_03.html">EIA Electric Power Annual, Table 11.3</a> (SAIDI and SAIFI), checked 2026-11-30. 223.5 ÷ 60 = 3.7 hours in 2025; 1,270.6 ÷ 60 = 21.2 hours in 2024, about 2.1 times the U.S. figure (1,270.6 ÷ 611.3). Almost all of the 2024 total came from major events (1,270.6 − 129.4 = 1,141.2 minutes).</p>
+
+<h2>What it costs to recharge</h2>
+<p>Refilling a 13 kWh battery from the grid costs about <strong>$2.07</strong> at Texas's average residential price of 15.91¢/kWh in September 2026 (U.S. average 18.17¢). The math: 13 × $0.1591 = $2.07, before charging losses. Source: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">EIA Electric Power Monthly, Table 5.6.A</a> (released 2026-11-24), checked 2026-11-30.</p>
+
+<h2>Cheaper options</h2>
+<p>If you mainly need the fridge, fans, Wi-Fi, and a few lights through a short outage, a large portable station costs less. For example, jackery.com listed its "Explorer 5000 Plus (10kWh) + Smart Transfer Switch" bundle for the <ProductLink product="Jackery Explorer 5000 Plus" bold={false} button={false} /> at $7,149, marked available, on Nov 30, 2026. The single-unit Explorer 5000 Plus + Smart Transfer Switch bundle ($4,439) was unavailable that day. Electrician labor is extra and we don't have sourced numbers for it. A portable won't run central AC for long; see <a href="/can-a-power-station-run-a-whole-house/">can a power station run a whole house?</a> Also: <a href="/portable-power-stations/">all power stations</a>, <a href="/generac-vs-home-battery/">Generac vs a home battery</a>, and <a href="/hurricane-power-outage-week/">hurricane outage planning</a>.</p>
+<p><a class="btn" href="/calculator/">Size your battery in the calculator</a></p>
+<p>Comparing quotes? Use <a href="/how-to-compare-backup-power-quotes/">how to compare quotes</a> and <a href="/questions-to-ask-backup-power-installer/">questions to ask an installer</a>. More states: <a href="/ohio-home-battery-cost/">Ohio</a> · <a href="/michigan-home-battery-cost/">Michigan</a> · <a href="/pennsylvania-home-battery-cost/">Pennsylvania</a> · <a href="/indiana-home-battery-cost/">Indiana</a>.</p>
+<h2>FAQ</h2>
+{faq.map(([q,a]) => <details class="card" style="margin-bottom:10px"><summary>{q}</summary><p>{a}</p></details>)}
+<Newsletter />
+</Base>

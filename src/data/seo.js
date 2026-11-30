@@ -1,5 +1,8 @@
 // Search titles (<60 chars) and meta descriptions (<155). Numbers here must match the sourced figures on each page.
 export const SEO = {
+ '/texas-home-battery-cost/': ['Home Battery Cost in Texas (2026): $13,000 Average','A 13 kWh home battery averages $13,000 installed in Texas ($1,000/kWh, EnergySage). Costs by size, utility incentives, and EIA outage data.'],
+ '/how-long-will-a-power-station-run-a-mini-fridge/': ['How Long Will a Power Station Run a Mini Fridge?','A 1,000 Wh power station runs a typical ENERGY STAR mini fridge about 35 hours. Runtime by fridge size and station, with surge watts.'],
+ '/can-a-power-station-run-a-whole-house/': ['Can a Power Station Run a Whole House? (2026 Math)','Only for a few hours: an average U.S. home uses about 29.6 kWh a day (EIA). Runtime by station size, essentials math, and big-load watts.'],
  '/pennsylvania-home-battery-cost/': ['Home Battery Cost in Pennsylvania (2026): $17,550 Average','A 13 kWh home battery averages $17,550 installed in Pennsylvania ($1,350/kWh, EnergySage). Costs by size, rebate status, and EIA outage data.'],
  '/indiana-home-battery-cost/': ['Home Battery Cost in Indiana (2026): $13,000 Average','A 13 kWh home battery averages $13,000 installed in Indiana ($1,000/kWh, EnergySage). Costs by size, rebate status, and EIA outage data.'],
  '/generac-vs-home-battery/': ['Generac vs Home Battery: Cost and Runtime (2026)','Generac standby: $8,000-$16,000 installed and runs on fuel. A 13.5 kWh battery: $15,647 and about 30 hours at 450 W. Math and sources.'],

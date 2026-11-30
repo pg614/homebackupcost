@@ -1,0 +1,67 @@
+---
+import ProductLink from '../components/ProductLink.astro';
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { batteries, USABLE } from '../data/site.js';
+const pick = ['Jackery Explorer 2000 v2','BLUETTI Apex 300','Anker SOLIX F3800 Plus','EcoFlow DELTA Pro 3','Jackery Explorer 5000 Plus','EcoFlow DELTA Pro Ultra'];
+const st = pick.map(n => batteries.find(b => b.product === n)).filter(Boolean);
+// EIA FAQ: 10,791 kWh sold per U.S. residential customer in 2022 (about 899 kWh/month)
+const homeKwhYr = 10791;
+const homeKwhDay = homeKwhYr / 365;
+const homeW = homeKwhYr * 1000 / 8760;
+// Our hurricane essentials scenario (Champion chart midpoints, our default hours): about 9.0 kWh/day
+const essKwhDay = 9.0;
+const usable = b => b.capacity_kwh * 1000 * USABLE;
+const hHome = b => usable(b) / homeW;
+const hEss = b => usable(b) / (essKwhDay * 1000 / 24);
+const dpu = st.find(b => b.product === 'EcoFlow DELTA Pro Ultra');
+const j5 = st.find(b => b.product === 'Jackery Explorer 5000 Plus');
+const dpuMaxDays = 90 * 1000 * USABLE / (homeKwhDay * 1000);
+const bigLoads = 3500 + 4500 + 6000;
+const faq = [
+["Can a portable power station run a whole house?", `Only for a few hours. The average U.S. home bought 10,791 kWh of electricity in 2022 (EIA), about ${homeKwhDay.toFixed(1)} kWh a day. The largest single portable in our table, the ${dpu.product} (${Math.round(dpu.capacity_kwh*1000).toLocaleString()} Wh), covers about ${hHome(dpu).toFixed(1)} hours of that average use. It can carry essentials much longer.`],
+["How big a battery do I need to run my whole house for a day?", `About ${homeKwhDay.toFixed(1)} kWh of usable storage for an average home, or about ${(homeKwhDay/USABLE).toFixed(1)} kWh of rated capacity if 85% is usable (${homeKwhDay.toFixed(1)} ÷ 0.85). Your own bill shows your monthly kWh; divide by 30 for your daily figure.`],
+["Can a power station run central air?", `A big one can start and run it for a short time. The Champion chart lists a 3-ton central AC at 3,000–3,500 W running and 5,000–6,000 W to start. At 3,500 W, the ${j5.product}'s ${Math.round(usable(j5)).toLocaleString()} usable Wh would last about ${(usable(j5)/3500).toFixed(1)} hours with the compressor running nonstop. Many central AC units also need 240 V, so check that your station or transfer panel provides it.`],
+["What's the cheapest way to back up a whole house?", "For long outages, a standby generator usually costs less per hour of runtime because it runs on fuel; a battery covers short outages quietly. Compare them on our Generac vs home battery and standby generator cost pages, and use the calculator to see how much of your house you really need to back up."]
+];
+---
+<Base updated="2026-11-30" title="Can a Power Station Run a Whole House? | HomeBackupCost" description="Only for a few hours: an average U.S. home uses about 29.6 kWh a day (EIA). Runtime by station size, whole-house vs essentials math, and big-load watts." schema={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]}>
+<h1>Can a power station run a whole house?</h1>
+<p class="lede"><strong>Short answer:</strong> not for long. The average U.S. home uses about <strong>{homeKwhDay.toFixed(1)} kWh a day</strong>, and the biggest single portable in our table holds {Math.round(dpu.capacity_kwh*1000).toLocaleString()} Wh, enough for about <strong>{hHome(dpu).toFixed(1)} hours</strong> of average whole-house use. Running only essentials (fridge, freezer, fan, sump pump, Wi-Fi, lights) stretches the same unit to about {Math.round(hEss(dpu))} hours. As of 2026-11-30.</p>
+
+<h2>Step 1: How much a house uses</h2>
+<p>EIA says the average U.S. residential customer bought <strong>10,791 kWh</strong> in 2022, about 899 kWh a month. The math: 10,791 ÷ 365 = <strong>{homeKwhDay.toFixed(1)} kWh a day</strong>, or an average draw of 10,791 × 1,000 ÷ 8,760 = <strong>{Math.round(homeW).toLocaleString()} W</strong> around the clock. Louisiana homes averaged 14,774 kWh and Hawaii 6,178 kWh, so your number can be far from average.</p>
+<p class="src">Source: <a href="https://www.eia.gov/tools/faqs/faq.php?id=97&t=3">EIA, How much electricity does an American home use?</a> (2022 data, page last updated 2024-01-08), checked 2026-11-30. Your bill's monthly kWh ÷ 30 gives your own daily figure.</p>
+
+<h2>Step 2: Runtime by station</h2>
+<p><strong>Hours = battery Wh × 0.85 ÷ average watts</strong> <span class="badge est">Assumption: 85% usable</span>. "Essentials only" uses our <a href="/hurricane-power-outage-week/">hurricane scenario</a> of about 9.0 kWh a day <span class="badge est">Estimate</span> (Champion chart wattage midpoints and our default hours).</p>
+<div class="tbl"><table><thead><tr><th>Battery (capacity, output)</th><th>Usable Wh</th><th>Average whole house (≈{Math.round(homeW).toLocaleString()} W)</th><th>Essentials only (≈{Math.round(essKwhDay*1000/24)} W)</th></tr></thead><tbody>
+{st.map(b => <tr><td><ProductLink product={b.product} button={false} /> ({Math.round(b.capacity_kwh*1000).toLocaleString()} Wh, {b.output_w.toLocaleString()} W)</td><td>{Math.round(usable(b)).toLocaleString()}</td><td>≈ {hHome(b).toFixed(1)} h</td><td>≈ {hEss(b).toFixed(1)} h</td></tr>)}
+</tbody></table></div>
+<p class="src">Capacities and output ratings from our <a href="/portable-power-stations/">power station table</a> (specs as of {dpu.as_of}). Example: {Math.round(dpu.capacity_kwh*1000).toLocaleString()} Wh × 0.85 ÷ {Math.round(homeW).toLocaleString()} W = {hHome(dpu).toFixed(1)} hours. Real homes don't draw evenly; AC and electric heat push the daytime or nighttime draw well above the average.</p>
+<p>Stacking batteries helps. EcoFlow lists the {dpu.product} as expandable to 90 kWh (brand page, as of {dpu.as_of}); at 85% usable that's about {dpuMaxDays.toFixed(1)} days of average whole-house use (90 × 0.85 ÷ {homeKwhDay.toFixed(1)}), at the cost of many extra battery packs.</p>
+
+<h2>Step 3: Can it handle the big loads at once?</h2>
+<p>Energy is one limit; output watts are the other. Running watts from the <a href="https://www.championpowerequipment.com/generator-wattage-chart/">Champion chart</a> (checked 2026-11-30):</p>
+<div class="tbl"><table><thead><tr><th>Load</th><th>Running watts</th><th>Starting watts</th></tr></thead><tbody>
+<tr><td>Central AC (3 ton)</td><td>3,000–3,500 W</td><td>5,000–6,000 W</td></tr>
+<tr><td>Electric water heater</td><td>3,000–4,500 W</td><td>—</td></tr>
+<tr><td>Electric dryer</td><td>4,000–6,000 W</td><td>—</td></tr>
+<tr><td>Electric range (one burner)</td><td>1,200–2,400 W</td><td>—</td></tr>
+<tr><td>Well pump (1 HP)</td><td>1,000–2,000 W</td><td>2,000–4,000 W</td></tr>
+</tbody></table></div>
+<p>Central AC, a water heater and a dryer at the top of those ranges come to 3,500 + 4,500 + 6,000 = <strong>{bigLoads.toLocaleString()} W</strong>, nearly double the {dpu.output_w.toLocaleString()} W output of the {dpu.product} or {j5.product}. Many of these appliances also run on 240 V, so the station or its transfer panel has to supply 240 V. In practice, people back up a short list of circuits and skip the big heating and cooling loads.</p>
+
+<h2>What works instead</h2>
+<ul>
+<li><strong>Essential circuits on a portable:</strong> a station plus a transfer switch or interlock covers the fridge, furnace blower, sump pump and Wi-Fi. See <a href="/transfer-switch-vs-interlock-kit/">transfer switch vs interlock kit</a> and <a href="/what-size-battery-generator/">what size do I need</a>.</li>
+<li><strong>Installed battery:</strong> a 13.5 kWh battery costs about $15,647 installed on average (EnergySage). See <a href="/whole-home-battery-cost/">whole-home battery cost</a>.</li>
+<li><strong>Standby generator:</strong> runs on fuel for days. See <a href="/generac-vs-home-battery/">Generac vs a home battery</a> and <a href="/standby-generator-installation-cost/">standby generator cost</a>.</li>
+<li><strong>Recharge daily with solar:</strong> see <a href="/solar-backup/">solar backup</a>.</li>
+</ul>
+<p class="src">EnergySage average: $1,159/kWh of stored energy, or $15,647 installed for 13.5 kWh, before incentives (<a href="https://www.energysage.com/energy-storage/">EnergySage</a>, updated 2026-08-26, checked 2026-11-30).</p>
+<p><a class="btn" href="/calculator/">Add your appliances in the calculator</a></p>
+<h2>FAQ</h2>
+{faq.map(([q,a]) => <details class="card" style="margin-bottom:10px"><summary>{q}</summary><p>{a}</p></details>)}
+<Newsletter />
+</Base>
