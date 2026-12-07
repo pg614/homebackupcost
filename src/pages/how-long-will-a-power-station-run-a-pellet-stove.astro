@@ -1,0 +1,69 @@
+---
+import AffLink from '../components/AffLink.astro';
+import ProductLink from '../components/ProductLink.astro';
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { batteries } from '../data/site.js';
+const pick = ['Jackery Explorer 1000 v2','Bluetti Elite 200 v2','Jackery Explorer 2000 v2','EcoFlow DELTA Pro 3'];
+const st = pick.map(n => batteries.find(b => b.product === n)).filter(Boolean);
+// Maker ratings, checked 2026-12-07:
+// PelPro PP300 owner's manual: "Watts (operational) = 175 (approximately)", "Watts (optional igniter) = 475 (approximately)"
+// Harman P43 owner's manual p. 28 wiring diagram: "STANDARD USE WATTS - 200", "MAX WATTS - 460"
+const stoves = [['PelPro PP300 (running)',175],['Harman P43 (standard use)',200]];
+const hrs = (b,w) => b.capacity_kwh*1000*0.85/w;
+const fmt = h => h >= 48 ? `≈ ${(h/24).toFixed(1)} days` : `≈ ${h.toFixed(1)} h`;
+const j1 = st.find(b => b.product==='Jackery Explorer 1000 v2');
+const j2 = st.find(b => b.product==='Jackery Explorer 2000 v2');
+const dp3 = st.find(b => b.product==='EcoFlow DELTA Pro 3');
+const day = 200*24/1000;
+const faq = [
+["How long will a power station run a pellet stove?", `About ${hrs(j1,200).toFixed(1)} hours on a 1,024 Wh station and about ${hrs(j2,200).toFixed(1)} hours on a 2,042 Wh station, at the 200 W "standard use" rating Harman prints for its P43. That uses 85% of the rated capacity and counts the stove running the whole time. A stove that draws less than its rating lasts longer.`],
+["How many watts does a pellet stove use?", "It depends on the model. PelPro's PP300 manual lists about 175 W operational and about 475 W with the igniter on. Harman's P43 manual lists 200 W standard use and 460 W maximum. The igniter is what pushes the number up during a start."],
+["What size power station do I need for a pellet stove?", `For one 24-hour day at 200 W, the stove uses 200 × 24 = ${day.toFixed(1)} kWh. At 85% usable, that takes about ${(day/0.85).toFixed(1)} kWh of rated battery. PelPro's manual also says a backup system should be a "positive" (pure) sine wave and at least 1,000 W continuous.`],
+["What happens to a pellet stove when the power goes out?", "It stops. PelPro's manual says the heater will not operate during a power outage, and tells owners to check for smoke spilling into the room and open a window if it does. That's because the exhaust blower stops with the power."],
+["Can I plug a pellet stove into a power station?", "If your stove has a standard 120 V plug, like the PelPro and Harman models in these manuals, yes, as long as the station's AC output covers the stove's start-up watts. Test it before an outage: start the stove on the station and watch it through a full ignition."]
+];
+---
+<Base updated="2026-12-07" title="How Long Will a Power Station Run a Pellet Stove? | HomeBackupCost" description="A 1,000 Wh power station runs a 200 W pellet stove about 4 hours. Runtime by station from PelPro and Harman manual ratings, igniter watts, and sizing math." schema={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]}>
+<h1>How long will a power station run a pellet stove?</h1>
+<p class="lede"><strong>Short answer:</strong> about {hrs(j1,200).toFixed(0)} hours on a 1,000 Wh station and about {hrs(j2,200).toFixed(0)} hours on a 2,000 Wh station, using the 200 W standard-use rating in Harman's P43 manual. That's hours, not days: a full day at 200 W is {day.toFixed(1)} kWh. The station's output also has to cover the igniter, about 460–475 W in the two manuals we checked. Figures as of 2026-12-07.</p>
+<p class="note">The label on your stove, or its manual, beats any number below.</p>
+
+<h2>Step 1: Find your stove's watts</h2>
+<p>A pellet stove burns pellets for heat, but it needs electricity for the exhaust blower, the room blower, the auger that feeds pellets, the control board, and the igniter. Two makers' manuals:</p>
+<div class="tbl"><table><thead><tr><th>Stove</th><th>Running watts</th><th>Highest watts listed</th><th>Source</th></tr></thead><tbody>
+<tr><td>PelPro PP300</td><td>≈ 175 W (operational)</td><td>≈ 475 W (with igniter)</td><td><a href="https://assets.pellet-stove-parts-4less.com/website/manufacturers/pelpro/pellet/models/pp300/pelpro-pp300-owners-manual_mod_01.pdf">PelPro owner's manual</a>, electrical specifications</td></tr>
+<tr><td>Harman P43</td><td>200 W (standard use, 1.7 A)</td><td>460 W (max, 3.8 A)</td><td><a href="https://www.manualsdir.com/manuals/95800/harman-stove-company-harman-pellet-p43.html?page=28">Harman P43 owner's manual, p. 28</a> wiring diagram</td></tr>
+</tbody></table></div>
+<p class="src">Both checked 2026-12-07. The PelPro manual is hosted by a parts retailer and the Harman manual by a manual archive; both are the makers' own documents. These are ratings, not metered averages. Neither manual says the running figure is an average over a night, so we treat it as a ceiling for running. To convert a label in amps: watts ≈ amps × 120 V (Harman: 1.7 A × 120 V ≈ 200 W).</p>
+
+<h2>Step 2: Runtime by station</h2>
+<p><strong>Hours = battery Wh × 0.85 ÷ stove watts</strong> <span class="badge est">Assumption: 85% usable, stove running the whole time</span></p>
+<div class="tbl"><table><thead><tr><th>Station (capacity, output)</th>{stoves.map(([k,w]) => <th>{k}, {w} W</th>)}</tr></thead><tbody>
+{st.map(b => <tr><td><ProductLink product={b.product} button={false} /> ({Math.round(b.capacity_kwh*1000).toLocaleString()} Wh, {b.output_w.toLocaleString()} W output)<br/><AffLink product={b.product} /></td>{stoves.map(([k,w]) => <td>{fmt(hrs(b,w))}</td>)}</tr>)}
+</tbody></table></div>
+<p class="src">Capacities and output ratings from our <a href="/portable-power-stations/">power station table</a> (specs as of {j1.as_of}). Example: {Math.round(j1.capacity_kwh*1000).toLocaleString()} Wh × 0.85 ÷ 200 W = {hrs(j1,200).toFixed(1)} hours. The table doesn't count extra igniter energy, so a stove that restarts often will run a little shorter.</p>
+
+<h2>Step 3: A full day</h2>
+<p><span class="badge est">Estimate</span> At 200 W around the clock: 200 W × 24 h = <strong>{day.toFixed(1)} kWh per day</strong>, or {(day/0.85).toFixed(1)} kWh of rated battery after the 0.85 factor. The {dp3.product} ({Math.round(dp3.capacity_kwh*1000).toLocaleString()} Wh) covers about {(dp3.capacity_kwh*0.85/day).toFixed(2)} days of that, and a 2 kWh station about {(j2.capacity_kwh*0.85/day).toFixed(2)} days. For a multi-day outage you need a way to recharge: <a href="/solar-backup/">solar</a>, a car, or a generator outdoors.</p>
+
+<h2>Step 4: Check output, sine wave, and start-up</h2>
+<ul>
+<li><strong>Output:</strong> PelPro's manual says a generator, solar, or battery backup should be a "positive" sine wave and at least 1,000 watts continuous, with surge protection. Every station in the table lists 1,500 W or more of AC output.</li>
+<li><strong>Igniter:</strong> the 460–475 W figures above are with the igniter on. The station's output rating must be above that.</li>
+<li><strong>Switchover:</strong> if the stove loses power mid-burn, it shuts down. PelPro's manual says the heater will not operate during an outage and to check for smoke spilling into the room and open a window if it does. If you want the stove to ride through an outage, look for a station whose maker lists a UPS or EPS switchover time, and plug the stove into it all the time.</li>
+<li><strong>Test it:</strong> run one full start-up on the station before you need it.</li>
+</ul>
+
+<h2>Ways to stretch it</h2>
+<ul>
+<li>If your stove has a thermostat mode that shuts it off and restarts it, each restart runs the igniter again. A steady low setting avoids that.</li>
+<li>Heat one room and close the doors to the rest of the house.</li>
+<li>Recharge with solar during the day. See <a href="/how-many-solar-panels-to-recharge-a-2-kwh-power-station/">how many panels to recharge a 2 kWh station</a>.</li>
+</ul>
+<p>Heating with gas instead? See <a href="/how-long-will-a-power-station-run-a-gas-furnace/">how long a power station runs a gas furnace</a>. A plug-in space heater uses far more battery (<a href="/how-long-will-a-power-station-run-a-space-heater/">space heater runtime</a>), and an <a href="/how-long-will-a-power-station-run-an-electric-blanket/">electric blanket</a> far less. Planning for a storm: <a href="/winter-storm-power-outage-heat/">keeping the heat on for 3 days</a>.</p>
+<p><a href="/calculator/">Add your stove and other essentials in the calculator →</a> · <a href="/what-size-battery-generator/">Sizing guide</a> · <a href="/generator-safety/">Generator safety</a></p>
+<h2>FAQ</h2>
+{faq.map(([q,a]) => <details class="card" style="margin-bottom:10px"><summary>{q}</summary><p>{a}</p></details>)}
+<Newsletter />
+</Base>

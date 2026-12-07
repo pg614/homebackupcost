@@ -1,0 +1,68 @@
+---
+import ProductLink from '../components/ProductLink.astro';
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+const faq = [
+["How much does a home battery cost in Florida?", "EnergySage reports an average of $11,556 for a 13 kWh battery installed in Florida before incentives, or about $889 per kWh, with a typical range of $9,823 to $13,289 (page updated November 29, 2026)."],
+["Are there battery rebates in Florida?", "Not statewide as of December 7, 2026. Orlando Utilities Commission (OUC) pays $150 per kWh of battery capacity, up to $2,000, but only for batteries paired with an OUC-approved interconnected solar system, and taking it means giving up OUC's full retail rate for exported solar. Florida's federally funded HEEHR and HOMES rebates haven't launched, and they cover efficiency and electric appliances, not batteries. The federal 25D battery tax credit ended for installs completed after 12/31/2025."],
+["Does a home battery raise my property taxes in Florida?", "Not if it stores solar energy. Florida Statute 193.624 says the value a renewable energy source device adds to a home can't be counted in its assessed value, and the definition includes power conditioning and storage devices that store solar energy. Ask your county property appraiser how they apply it."],
+["How often does the power go out in Florida?", "EIA reports the average Florida customer was without power for 70.5 minutes (about 1.2 hours) in 2025 including major events, and 1,321.5 minutes (about 22 hours) in 2024, the year of Hurricanes Helene and Milton. The U.S. figures were 262.6 and 611.3 minutes."],
+["What does it cost to recharge a home battery in Florida?", "About $1.92 to refill 13 kWh from the grid at Florida's September 2026 average residential price of 14.74 cents per kWh (EIA). 13 × $0.1474 = $1.92, before charging losses."]
+];
+---
+<Base updated="2026-12-07" title="Home Battery Cost in Florida (2026): $11,556 Average | HomeBackupCost" description="A 13 kWh home battery averages $11,556 installed in Florida ($889/kWh, EnergySage, Nov 2026). Costs by size and city, OUC rebate, property tax rule, and EIA outage data." schema={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]}>
+<h1>How much does a home battery cost in Florida?</h1>
+<p class="lede"><strong>Short answer:</strong> about <strong>$11,556</strong> for a 13 kWh battery installed, before incentives, according to EnergySage marketplace data for Florida. That's about $889 per kWh, well below the $1,159/kWh national average. There's no statewide battery rebate, but Orlando (OUC) solar customers can get up to $2,000, and Florida law keeps a solar-charged battery out of your property's assessed value. As of 2026-12-07.</p>
+<div class="grid">
+<div class="card"><div class="mute">Florida average (13 kWh)</div><div style="font-size:2.2rem;font-weight:800;color:var(--volt)">$11,556</div><div class="src"><a href="https://www.energysage.com/local-data/energy-storage-cost/fl/">EnergySage</a> · updated 2026-11-29</div></div>
+<div class="card"><div class="mute">Florida per kWh</div><div style="font-size:2.2rem;font-weight:800;color:var(--volt)">$889</div><div class="src">National: $1,159/kWh (<a href="https://www.energysage.com/energy-storage/">EnergySage</a> · updated 2026-08-26)</div></div>
+<div class="card"><div class="mute">Statewide battery rebate</div><div style="font-size:2.2rem;font-weight:800;color:var(--bad)">None found</div><div class="src">OUC (Orlando) solar customers only (checked 2026-12-07)</div></div>
+</div>
+
+<h2>Florida cost by battery size</h2>
+<div class="tbl"><table><thead><tr><th>System size</th><th>Average installed cost</th></tr></thead><tbody>
+<tr><td>10 kWh</td><td>$8,889</td></tr><tr><td>13 kWh</td><td>$11,556</td></tr><tr><td>20 kWh</td><td>$17,778</td></tr><tr><td>26 kWh</td><td>$23,111</td></tr>
+</tbody></table></div>
+<p class="src">Source: <a href="https://www.energysage.com/local-data/energy-storage-cost/fl/">EnergySage, Storage cost in Florida</a>, updated 2026-11-29, checked 2026-12-07. These are quotes on the EnergySage marketplace, before incentives. The math is size × $889/kWh: 13 × $889 = $11,557, which EnergySage shows as $11,556 (its per-kWh figure is rounded). EnergySage gives a 13 kWh range of $9,823–$13,289, and $15,039–$43,611 for solar plus storage. EnergySage's separate <a href="https://www.energysage.com/energy-storage/how-much-do-batteries-cost/">cost guide</a> (updated 2026-07-13) lists Florida at $1,005/kWh for a typical 13.5 kWh system ($13,568) from first-half-2026 quotes; the local page above is the newer figure.</p>
+
+<h2>Miami, Tampa, Orlando, and Jacksonville</h2>
+<div class="tbl"><table><thead><tr><th>Area</th><th>Per kWh</th><th>13 kWh average</th><th>13 kWh range</th></tr></thead><tbody>
+<tr><td><a href="https://www.energysage.com/local-data/energy-storage-cost/fl/miami-dade-county/">Miami-Dade County</a></td><td>$881</td><td>$11,459</td><td>$9,740–$13,178</td></tr>
+<tr><td><a href="https://www.energysage.com/local-data/energy-storage-cost/fl/broward-county/">Broward County</a></td><td>$889</td><td>$11,556</td><td>$9,823–$13,289</td></tr>
+<tr><td><a href="https://www.energysage.com/local-data/energy-storage-cost/fl/hillsborough-county/tampa/">Tampa</a></td><td>$889</td><td>$11,551</td><td>$9,818–$13,284</td></tr>
+<tr><td><a href="https://www.energysage.com/local-data/energy-storage-cost/fl/orange-county/orlando/">Orlando</a></td><td>$963</td><td>$12,518</td><td>$10,640–$14,396</td></tr>
+<tr><td><a href="https://www.energysage.com/local-data/energy-storage-cost/fl/duval-county/jacksonville/">Jacksonville</a></td><td>$852</td><td>$11,074</td><td>$9,413–$12,735</td></tr>
+<tr><td>Florida statewide</td><td>$889</td><td>$11,556</td><td>$9,823–$13,289</td></tr>
+</tbody></table></div>
+<p class="src">Source: EnergySage local pages, each updated 2026-11-29, checked 2026-12-07. Before incentives.</p>
+
+<h2>Incentives in Florida</h2>
+<ul>
+<li><strong>Federal tax credit:</strong> ended for installs completed after 12/31/2025 (<a href="/federal-tax-credits-ended/">details</a>).</li>
+<li><strong>OUC Battery Storage System Rebate (Orlando):</strong> $150 for every kWh of nameplate capacity, up to $2,000, paid as a bill credit. It's only for OUC customers with an interconnected solar system (20 kW or smaller); the battery must be permanently installed and paired with that solar, with a disconnect and an automatic transfer switch. Leased batteries don't qualify. Taking the rebate means giving up OUC's TruNet full retail rate (10.7¢/kWh for residential) for exported solar (<a href="https://www.ouc.com/solutions-programs/savings/rebates/battery-storage/">OUC</a>, checked 2026-12-07). The math: 13 kWh × $150 = $1,950, under the $2,000 cap.</li>
+<li><strong>Property tax:</strong> under <a href="https://www.flsenate.gov/Laws/Statutes/2025/193.624">Florida Statute 193.624</a>, the just value a renewable energy source device adds to a residential property can't be considered in its assessed value. The definition includes "power conditioning and storage devices that store or use solar energy," so it applies to a battery charged by solar, installed on or after January 1, 2013 (checked 2026-12-07).</li>
+<li><strong>FPL and Duke Energy Florida:</strong> FPL's programs page lists an A/C rebate ($200), a ceiling insulation rebate ($220), and FPL On Call, but no battery rebate (<a href="https://www.fpl.com/save/programs.html">FPL</a>, checked 2026-12-07). Duke Energy Florida installed Generac batteries in more than 75 homes in Orlando's Hunter's Creek neighborhood for a 10-year pilot announced February 11, 2026; it's limited to that neighborhood (<a href="https://news.duke-energy.com/releases/duke-energy-florida-launches-residential-battery-storage-pilot-in-orlandos-hunters-creek-neighborhood">Duke Energy</a>, checked 2026-12-07).</li>
+<li><strong>Florida HEEHR and HOMES:</strong> not available. The Florida Energy Saver Program says both are "expected to launch in the future," with no date, and they cover efficiency upgrades and electric appliances, not batteries (<a href="https://floridaenergysaverprogram.fdacs.gov/en-US">FDACS Florida Energy Saver Program</a>, checked 2026-12-07).</li>
+</ul>
+<p class="note">Check your own utility before you buy. Municipal utilities and co-ops set their own programs.</p>
+
+<h2>How often Florida loses power</h2>
+<div class="tbl"><table><thead><tr><th>Florida, average customer</th><th>2025</th><th>2024</th></tr></thead><tbody>
+<tr><td>Minutes without power, all events</td><td>70.5</td><td>1,321.5</td></tr>
+<tr><td>Minutes without power, excluding major events</td><td>63.4</td><td>66.4</td></tr>
+<tr><td>Interruptions per year, all events</td><td>0.858</td><td>1.77</td></tr>
+<tr><td>U.S. total, minutes without power, all events</td><td>262.6</td><td>611.3</td></tr>
+</tbody></table></div>
+<p class="src">Source: <a href="https://www.eia.gov/electricity/annual/html/epa_11_03.html">EIA Electric Power Annual, Table 11.3</a> (SAIDI and SAIFI), checked 2026-12-07. 70.5 ÷ 60 = 1.2 hours in 2025; 1,321.5 ÷ 60 = 22.0 hours in 2024, about 2.2 times the U.S. figure (1,321.5 ÷ 611.3). Almost all of the 2024 total came from major events (1,321.5 − 66.4 = 1,255.1 minutes). A quiet year and a hurricane year look very different, so size for the bad year.</p>
+
+<h2>What it costs to recharge</h2>
+<p>Refilling a 13 kWh battery from the grid costs about <strong>$1.92</strong> at Florida's average residential price of 14.74¢/kWh in September 2026 (U.S. average 18.17¢). The math: 13 × $0.1474 = $1.92, before charging losses. Source: <a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a">EIA Electric Power Monthly, Table 5.6.A</a>, checked 2026-12-07.</p>
+
+<h2>Cheaper options</h2>
+<p>If you mainly need the fridge, fans, Wi-Fi, and a few lights through a short outage, a large portable station costs less. For example, jackery.com listed its "Explorer 5000 Plus (10kWh) + Smart Transfer Switch" bundle for the <ProductLink product="Jackery Explorer 5000 Plus" bold={false} button={false} /> at $7,149, marked available, on Dec 7, 2026. Electrician labor is extra and we don't have sourced numbers for it. A portable won't run central AC for long; see <a href="/can-a-power-station-run-a-whole-house/">can a power station run a whole house?</a> Also: <a href="/portable-power-stations/">all power stations</a>, <a href="/generac-vs-home-battery/">Generac vs a home battery</a>, <a href="/hurricane-power-outage-week/">hurricane outage planning</a>, and <a href="/generator-safety/">generator safety</a>.</p>
+<p><a class="btn" href="/calculator/">Size your battery in the calculator</a></p>
+<p>Comparing quotes? Use <a href="/how-to-compare-backup-power-quotes/">how to compare quotes</a> and <a href="/questions-to-ask-backup-power-installer/">questions to ask an installer</a>. More states: <a href="/texas-home-battery-cost/">Texas</a> · <a href="/ohio-home-battery-cost/">Ohio</a> · <a href="/michigan-home-battery-cost/">Michigan</a> · <a href="/pennsylvania-home-battery-cost/">Pennsylvania</a> · <a href="/indiana-home-battery-cost/">Indiana</a>.</p>
+<h2>FAQ</h2>
+{faq.map(([q,a]) => <details class="card" style="margin-bottom:10px"><summary>{q}</summary><p>{a}</p></details>)}
+<Newsletter />
+</Base>

@@ -1,5 +1,8 @@
 // Search titles (<60 chars) and meta descriptions (<155). Numbers here must match the sourced figures on each page.
 export const SEO = {
+ '/florida-home-battery-cost/': ['Home Battery Cost in Florida (2026): $11,556 Average','A 13 kWh home battery averages $11,556 installed in Florida ($889/kWh, EnergySage). Costs by city, OUC rebate, tax rule, and EIA outage data.'],
+ '/how-long-will-a-power-station-run-a-pellet-stove/': ['How Long Will a Power Station Run a Pellet Stove?','A 1,000 Wh power station runs a 200 W pellet stove about 4 hours. Runtime by station from PelPro and Harman manual watts, plus igniter needs.'],
+ '/how-long-will-a-power-station-run-an-electric-blanket/': ['How Long Will a Power Station Run an Electric Blanket?','A 1,000 Wh power station runs a 100 W electric blanket about 8.7 hours at full heat. Runtime by station and blanket size, with sourced watts.'],
  '/texas-home-battery-cost/': ['Home Battery Cost in Texas (2026): $13,000 Average','A 13 kWh home battery averages $13,000 installed in Texas ($1,000/kWh, EnergySage). Costs by size, utility incentives, and EIA outage data.'],
  '/how-long-will-a-power-station-run-a-mini-fridge/': ['How Long Will a Power Station Run a Mini Fridge?','A 1,000 Wh power station runs a typical ENERGY STAR mini fridge about 35 hours. Runtime by fridge size and station, with surge watts.'],
  '/can-a-power-station-run-a-whole-house/': ['Can a Power Station Run a Whole House? (2026 Math)','Only for a few hours: an average U.S. home uses about 29.6 kWh a day (EIA). Runtime by station size, essentials math, and big-load watts.'],

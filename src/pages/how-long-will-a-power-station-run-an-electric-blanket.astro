@@ -1,0 +1,66 @@
+---
+import AffLink from '../components/AffLink.astro';
+import ProductLink from '../components/ProductLink.astro';
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { batteries } from '../data/site.js';
+const pick = ['EcoFlow RIVER 2 Pro','Jackery Explorer 1000 v2','Bluetti Elite 200 v2','Jackery Explorer 2000 v2'];
+const st = pick.map(n => batteries.find(b => b.product === n)).filter(Boolean);
+// Virginia Cooperative Extension pub. 2901-9014 (Feb 26, 2020): "Electric blanket- Single/Double = 60/100" watts. Checked 2026-12-07.
+// Sunbeam Heated Microplush blanket, Queen 90x84: "Wattage: 100 Watts", 12-hour auto-off (sunbeamhome.com, checked 2026-12-07).
+const loads = [['Single blanket',60],['Double or queen blanket',100],['Two queen blankets',200]];
+const hrs = (b,w) => b.capacity_kwh*1000*0.85/w;
+const fmt = h => `≈ ${h.toFixed(1)} h`;
+const j1 = st.find(b => b.product==='Jackery Explorer 1000 v2');
+const r2 = st.find(b => b.product==='EcoFlow RIVER 2 Pro');
+const j2 = st.find(b => b.product==='Jackery Explorer 2000 v2');
+const night = 100*8;
+const faq = [
+["How long will a power station run an electric blanket?", `A 1,024 Wh station runs a 100 W double or queen blanket for about ${hrs(j1,100).toFixed(1)} hours at full heat, and a 60 W single blanket for about ${hrs(j1,60).toFixed(1)} hours. That uses 85% of the rated capacity. On a lower setting the blanket's control cycles the heat, so it usually lasts longer.`],
+["How many watts does an electric blanket use?", "Virginia Cooperative Extension lists 60 W for a single and 100 W for a double electric blanket. Sunbeam lists 100 W for its Heated Microplush queen blanket. Those are the most the blanket draws with the heat on."],
+["Will a 768 Wh power station run an electric blanket all night?", `Not quite at full heat. A 768 Wh station gives about ${hrs(r2,100).toFixed(1)} hours on a 100 W blanket on full (768 × 0.85 ÷ 100). It covers an 8-hour night if the blanket averages about ${(768*0.85/8).toFixed(0)} W or less, which a lower setting may do. A 60 W single blanket gets about ${hrs(r2,60).toFixed(1)} hours.`],
+["Is an electric blanket better than a space heater on a power station?", "For keeping a person warm, yes, by a wide margin. Virginia Cooperative Extension lists a portable heater at 750–1,500 W, so a 100 W blanket uses one-fifteenth of a 1,500 W heater's power. The blanket heats you, not the room."],
+["Does an electric blanket need a big surge rating?", "No. It's a heating element with no motor, so there's no starting surge. Any station whose AC output is above the blanket's watts can run it."]
+];
+---
+<Base updated="2026-12-07" title="How Long Will a Power Station Run an Electric Blanket? | HomeBackupCost" description="A 1,000 Wh power station runs a 100 W electric blanket about 8.7 hours at full heat, a full night. Runtime by station and blanket size, with sourced watts." schema={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]}>
+<h1>How long will a power station run an electric blanket?</h1>
+<p class="lede"><strong>Short answer:</strong> a 1,000 Wh station runs a 100 W double or queen electric blanket for about {hrs(j1,100).toFixed(0)} hours at full heat, which is a full night, and a 60 W single blanket for about {hrs(j1,60).toFixed(0)} hours. On a lower setting it lasts longer. In a winter outage, a blanket is one of the cheapest ways to stay warm on battery. Figures as of 2026-12-07.</p>
+<p class="note">The watts printed on your blanket's tag or controller beat any number below.</p>
+
+<h2>Step 1: Find your blanket's watts</h2>
+<div class="tbl"><table><thead><tr><th>Blanket</th><th>Watts</th><th>Source</th></tr></thead><tbody>
+<tr><td>Single electric blanket</td><td>60 W</td><td><a href="https://www.pubs.ext.vt.edu/2901/2901-9014/2901-9014.html">Virginia Cooperative Extension</a>, pub. 2901-9014 (Feb 26, 2020)</td></tr>
+<tr><td>Double electric blanket</td><td>100 W</td><td>Same table</td></tr>
+<tr><td>Sunbeam Heated Microplush, queen (90" × 84")</td><td>100 W</td><td><a href="https://sunbeamhome.com/products/sunbeam-heated-poseidon-navy-microplush-blanket-12-heat-settings">Sunbeam product page</a> (12 heat settings, 12-hour auto-off)</td></tr>
+</tbody></table></div>
+<p class="src">Both checked 2026-12-07. These are rated watts, the most the blanket draws with the heat on. On low or medium the blanket's control switches the heat on and off, so the average is lower, but makers don't publish that average, so the table below uses the full rating. To find your own average, plug the blanket into a plug-in watt meter for one night.</p>
+
+<h2>Step 2: Runtime by station</h2>
+<p><strong>Hours = battery Wh × 0.85 ÷ blanket watts</strong> <span class="badge est">Assumption: 85% usable, blanket on full heat the whole time</span></p>
+<div class="tbl"><table><thead><tr><th>Station (capacity)</th>{loads.map(([k,w]) => <th>{k} ({w} W)</th>)}</tr></thead><tbody>
+{st.map(b => <tr><td><ProductLink product={b.product} button={false} /> ({Math.round(b.capacity_kwh*1000).toLocaleString()} Wh)<br/><AffLink product={b.product} /></td>{loads.map(([k,w]) => <td>{fmt(hrs(b,w))}</td>)}</tr>)}
+</tbody></table></div>
+<p class="src">Capacities from our <a href="/portable-power-stations/">power station table</a> (specs as of {j1.as_of}). Example: {Math.round(j1.capacity_kwh*1000).toLocaleString()} Wh × 0.85 ÷ 100 W = {hrs(j1,100).toFixed(1)} hours. "Two queen blankets" means two 100 W blankets on at once, 200 W total.</p>
+<p class="note">On a small load like this, the station's own inverter draw matters more. Makers don't publish idle draw consistently, so we don't adjust for it; real runtime can be a bit shorter at full heat.</p>
+
+<h2>Step 3: Size for a night</h2>
+<p><span class="badge est">Estimate</span> One 100 W blanket for 8 hours: 100 W × 8 h = <strong>{night} Wh</strong>. After the 0.85 factor that needs about {Math.round(night/0.85)} Wh of rated battery. The {r2.product} ({Math.round(r2.capacity_kwh*1000)} Wh, about {Math.round(r2.capacity_kwh*1000*0.85)} Wh usable) falls a little short at full heat; a 1,000 Wh station covers it. Two blankets (200 W) for 8 hours is 1,600 Wh, about {Math.round(1600/0.85).toLocaleString()} Wh rated, which the {j2.product} ({Math.round(j2.capacity_kwh*1000).toLocaleString()} Wh) covers.</p>
+<p>No surge check is needed: a blanket is a heating element with no motor to start. Every station above lists far more AC output than 200 W.</p>
+
+<h2>Blanket vs space heater</h2>
+<p>Virginia Cooperative Extension lists a portable heater at 750–1,500 W. A 100 W blanket uses 1/15 of a 1,500 W heater's power, so the same battery lasts about 15 times longer (1,500 ÷ 100 = 15). The heater warms the room; the blanket warms you. See <a href="/how-long-will-a-power-station-run-a-space-heater/">how long a power station runs a space heater</a>.</p>
+
+<h2>Ways to stretch it</h2>
+<ul>
+<li>Preheat the bed on high, then turn the blanket down to a low setting once you're in.</li>
+<li>Pile regular blankets on top to hold the heat in.</li>
+<li>Sleep in one room and keep the door shut.</li>
+<li>Recharge with solar during the day. See <a href="/how-many-solar-panels-to-recharge-a-2-kwh-power-station/">how many panels to recharge a 2 kWh station</a>.</li>
+</ul>
+<p>Keeping the house heated too? See <a href="/how-long-will-a-power-station-run-a-gas-furnace/">gas furnace runtime</a>, <a href="/how-long-will-a-power-station-run-a-pellet-stove/">pellet stove runtime</a>, and <a href="/winter-storm-power-outage-heat/">keeping the heat on for 3 days</a>. Using a CPAP at night as well? See <a href="/cpap-medical-device-power-outage/">CPAP and medical devices</a>.</p>
+<p><a href="/calculator/">Add your blanket and other essentials in the calculator →</a> · <a href="/what-size-battery-generator/">Sizing guide</a> · <a href="/72-hour-power-outage-plan/">72-hour plan</a></p>
+<h2>FAQ</h2>
+{faq.map(([q,a]) => <details class="card" style="margin-bottom:10px"><summary>{q}</summary><p>{a}</p></details>)}
+<Newsletter />
+</Base>
