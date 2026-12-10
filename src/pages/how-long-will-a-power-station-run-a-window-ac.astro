@@ -21,7 +21,7 @@ const faq = [
 ---
 <Base title="How Long Will a Power Station Run a Window AC? | HomeBackupCost" description="A 5,000 BTU window AC uses about 350 W on an efficient unit. Runtime by AC size and station, with ENERGY STAR CEER data and surge watts." schema={[{ '@context':'https://schema.org','@type':'FAQPage', mainEntity: faq.map(([q,a]) => ({ '@type':'Question', name:q, acceptedAnswer:{ '@type':'Answer', text:a } })) }]}>
 <h1>How long will a power station run a window AC?</h1>
-<p class="lede"><strong>Short answer:</strong> a few hours to most of a night for a small unit. A 2,000 Wh station runs an efficient 5,000 BTU window AC about {hrs(j2,a5.w,1).toFixed(0)} hours nonstop, and longer when the compressor cycles off. Bigger units drain it fast. Figures as of 2026-11-02.</p>
+<p class="lede"><strong>Short answer:</strong> a 2,000 Wh power station runs an efficient 5,000 BTU window AC for about {hrs(j2,a5.w,1).toFixed(0)} hours with the compressor on nonstop, and longer when it cycles off. Bigger AC units drain it faster. Figures as of 2026-11-02.</p>
 <p class="note">Your unit's label (watts, or amps × 115 V) beats any number below.</p>
 
 <h2>Step 1: AC watts</h2>

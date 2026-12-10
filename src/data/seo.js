@@ -20,8 +20,8 @@ export const SEO = {
  '/how-long-will-a-power-station-run-a-gas-furnace/': ['How Long Will a Power Station Run a Gas Furnace?','A gas furnace blower uses 300-800 W and up to 1,600 W to start. Runtime on a 2 kWh power station, daily kWh, and how to connect it safely.'],
  '/how-long-will-a-power-station-run-a-chest-freezer/': ['How Long Will a Power Station Run a Chest Freezer?','A 1,000 Wh power station runs a medium ENERGY STAR chest freezer about 35 hours. Runtime by freezer size and station, with surge watts.'],
  '/how-long-will-a-power-station-run-a-well-pump/': ['How Long Will a Power Station Run a Well Pump?','A 1/2 HP well pump draws 750-1,000 W and up to 2,000 W to start. Daily kWh by water use, 240 V stations, and runtime math.'],
- '/how-long-will-a-power-station-run-a-window-ac/': ['How Long Will a Power Station Run a Window AC?','An efficient 5,000 BTU window AC uses about 350 W. Runtime by AC size and station, with ENERGY STAR CEER data and surge watts.'],
- '/how-long-will-a-power-station-run-a-refrigerator/': ['How Long Will a Power Station Run a Fridge?','A 1,000 Wh power station runs a typical ENERGY STAR fridge about 22 hours. Runtime math by fridge type and station size, with surge watts.'],
+ '/how-long-will-a-power-station-run-a-window-ac/': ['How Long Will a Power Station Run a Window AC? About 5 Hours','A 2,000 Wh power station runs an efficient 5,000 BTU window AC about 5 hours nonstop. Runtime by AC size and station, with ENERGY STAR CEER watts.'],
+ '/how-long-will-a-power-station-run-a-refrigerator/': ['How Long Will a Power Station Run a Fridge?','A 1,000 Wh power station runs a typical ENERGY STAR fridge about 21 hours. Runtime math by fridge type and station size, with surge watts.'],
  '/how-long-will-a-power-station-run-a-sump-pump/': ['How Long Will a Power Station Run a Sump Pump?','A 1/3 HP sump pump draws 500-800 W and up to 1,600 W to start. Runtime by duty cycle and station size, with sourced wattages.'],
  '/how-long-will-a-power-station-run-a-space-heater/': ['How Long Will a Power Station Run a Space Heater?','A 1,500 W space heater drains a 2 kWh power station in about 1.2 hours. Runtime by station size and setting, plus better ways to stay warm.'],
  '/ecoflow-vs-jackery/': ['EcoFlow vs Jackery for Home Backup: Price per kWh','EcoFlow vs Jackery power stations: capacity, output, surge, dated prices, cost per kWh, and transfer switch costs for home backup.'],
@@ -34,7 +34,7 @@ export const SEO = {
  '/methodology/': ['Sources, Methodology & Editorial Policy | HomeBackupCost','How HomeBackupCost picks sources, dates every figure, labels estimates, handles corrections, and keeps affiliate income separate from results.'],
  '/72-hour-power-outage-plan/': ['72-Hour Power Outage Plan: 3-Day Backup Checklist','A simple 3-day power outage plan: what to keep running, how much battery you need, and food and medicine timing from Ready.gov and FDA.'],
  '/backup-power-installer-red-flags/': ['Backup Power Installer Red Flags to Watch For','Warning signs in a battery or standby generator quote: promises of the ended 30% tax credit, no permit, pressure tactics, and vague scope.'],
- '/build-your-own-home-power-plant/': ['Build Your Own Home Power Plant: 30 & 90+ Day Setups','How to ride out a month-long outage: solar, battery banks, standby generators, fuel storage limits, transfer switches, and sourced costs.'],
+ '/build-your-own-home-power-plant/': ['Build Your Own Home Power Plant: 30-Day Setup Costs $82K+','Keep your house running 30 days or 90+ off the grid with solar, batteries and a generator. Our sample 30-day home power plant: about $82,000-$97,000.'],
  '/calculator/': ['Backup Power Calculator: kWh, Surge Watts & Runtime','Free calculator: add appliances and outage length to get kWh needed, peak and surge watts, matching batteries, cost estimates, and rebates.'],
  '/cpap-medical-device-power-outage/': ['CPAP & Medical Devices in a Power Outage','Keep a CPAP or powered medical device running in an outage: sourced CPAP wattages, battery runtime math, and FDA planning steps.'],
  '/federal-tax-credits-ended/': ['Federal Battery Tax Credit Ended 12/31/2025: What Is Left','The 25D battery and 25C heat pump credits ended for work completed after 12/31/2025. What the IRS says and which incentives remain.'],
@@ -53,7 +53,7 @@ export const SEO = {
  '/what-size-battery-generator/': ['What Size Battery or Generator Do I Need?','How to size a backup battery or generator: running vs starting watts, kWh for an outage, a sourced appliance wattage table, and examples.'],
  '/whole-home-battery-cost/': ['Whole-Home Battery Cost 2026: Installed Prices','What a whole-home battery costs installed: about $15,647 typical for 13.5 kWh (EnergySage), Powerwall 3 and FranklinWH specs, and tax credit changes.'],
  '/wildfire-psps-power-shutoff/': ['Wildfire Power Shutoff (PSPS): 2-Day Backup Plan','Plan for a Public Safety Power Shutoff: notice timing, how long shutoffs last, about 8 kWh for 2 days of essentials, and CA rebates.'],
- '/winter-storm-power-outage-heat/': ['Winter Storm Power Outage: Keep the Heat On 3 Days','Backup power to keep heat on in a 3-day winter outage: furnace blower watts, sump pump, space heaters, and CO safety from CDC and Ready.gov.'],
+ '/winter-storm-power-outage-heat/': ['Winter Storm Power Outage: Keep Heat On 3 Days (~45 kWh)','Most gas furnaces need power for the blower. A 3-day winter outage with heat, sump pump and fridge takes about 45 kWh. Furnace blower watts and CO safety.'],
  '/404/': ['Page Not Found | HomeBackupCost','That page does not exist. Try the backup power calculator or the outage prep guides.'],
 };
 // Pages that get Article schema (guides). Everything else is a WebPage.
